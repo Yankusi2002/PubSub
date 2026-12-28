@@ -54,12 +54,13 @@ Publisher::~Publisher() {
 
 
 
-int Publisher::acceptConnection(int socket, struct sockaddr_in* addr, socklen_t* addrlen) {
-    int new_socket = accept(socket, (struct sockaddr*) addr, addrlen);
+int Publisher::acceptConnection( struct sockaddr_in* addr, socklen_t* addrlen) {
+    int new_socket = accept(listen_socket_, (struct sockaddr*) addr, addrlen);
     if (new_socket < 0) {
         std::cerr << "Error accepting connection" << std::endl;
         throw std::runtime_error("Failed to accept connection");
     }
+    sockets_.push_back(new_socket);
     return new_socket;
 }
 

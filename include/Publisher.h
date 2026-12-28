@@ -13,7 +13,7 @@ class Publisher  {
         Publisher();
         ~Publisher();
 
-        int acceptConnection(int socket, struct sockaddr_in* addr, socklen_t* addrlen);
+        int acceptConnection( struct sockaddr_in* addr, socklen_t* addrlen);
         void publish(const std::string& message);   
 
     private:
